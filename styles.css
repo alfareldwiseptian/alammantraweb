@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg-cream: #F5F2EC;
+  --bg-surface: #FFFFFF;
+  --ink: #111315;
+  --ink-muted: #5A5F66;
+  --accent-blue: #3D6883;
+  --accent-blue-dark: #2B4C62;
+  --accent-sand: #C89B65;
+  --border-subtle: rgba(17, 19, 21, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--bg-cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Subtle topographic contour pattern matching the editorial reference */
+.topo-bg {
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(circle at 82% 22%, rgba(61, 104, 131, 0.06) 0%, transparent 48%),
+    radial-gradient(circle at 12% 78%, rgba(200, 155, 101, 0.08) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg width='600' height='600' viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23111315' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M-50 120 C 80 60, 180 220, 320 150 S 520 40, 660 130'/%3E%3Cpath d='M-50 180 C 90 120, 200 280, 340 200 S 540 90, 660 190'/%3E%3Cpath d='M-50 240 C 110 180, 220 340, 360 250 S 560 140, 660 250'/%3E%3Cpath d='M-50 420 C 100 350, 240 490, 390 410 S 550 320, 660 400'/%3E%3Cpath d='M-50 480 C 120 410, 260 550, 410 470 S 570 380, 660 460'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 600px 600px;
+}
+
+/* Giant masked wordmark (ALAMANTRA) like the ICELAND reference */
+.hero-wordmark {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  text-transform: uppercase;
+  background-image: url('assets/hero-alamantra.jpg');
+  background-size: cover;
+  background-position: 50% 42%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: contrast(1.06) saturate(1.08);
+  user-select: none;
+}
+
+/* Soft edge mask so the hero scenic mountain blends naturally into cream */
+.hero-scene-mask {
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 14%, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0.96) 88%, transparent 100%),
+              linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 1) 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 14%, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0.96) 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+@media (max-width: 767px) {
+  .hero-scene-mask {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
+
+/* Smooth reveal animation on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Active nav underline */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Filter tab pills */
+.filter-btn {
+  transition: all 0.22s ease;
+}
+.filter-btn.active {
+  background-color: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+/* Modal backdrop transition */
+.modal-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-content {
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal-overlay.open .modal-content {
+  transform: translateY(0) scale(1);
+}
+
+/* ================= PRELOADER / SPLASH SCREEN ================= */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #1d2024 0%, #0d0f11 72%);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preloader.hidden-splash {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.preloader-ring {
+  position: absolute;
+  width: 8.6rem;
+  height: 8.6rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(245, 158, 11, 0.25);
+  border-top-color: #f59e0b;
+  animation: preloader-spin 1.15s linear infinite;
+}
+
+@media (min-width: 640px) {
+  .preloader-ring {
+    width: 9.8rem;
+    height: 9.8rem;
+  }
+}
+
+.preloader-logo {
+  animation: preloader-pulse 2s ease-in-out infinite;
+}
+
+.preloader-bar {
+  width: 0%;
+  transition: width 0.12s linear;
+}
+
+@keyframes preloader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes preloader-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+/* ================= MODERN MOBILE MENU TOGGLE ================= */
+.menu-icon .bar {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--ink);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, width 0.25s ease;
+}
+
+.menu-icon .bar-2 {
+  width: 11px;
+  margin-left: auto;
+}
+
+.menu-toggle.is-open {
+  background-color: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.menu-toggle.is-open .bar {
+  background-color: #FFFFFF;
+  width: 16px;
+}
+
+.menu-toggle.is-open .bar-1 {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.menu-toggle.is-open .bar-2 {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* ================= MOBILE SIDE DRAWER ================= */
+.mobile-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.mobile-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  transform: translateX(-100%);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-drawer.open {
+  transform: translateX(0);
+}
+
+/* ================= FLOATING MUSIC EQUALIZER ================= */
+.music-eq .eq-bar {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #f59e0b;
+  transition: height 0.2s ease;
+}
+
+.music-eq.is-playing .eq-bar:nth-child(1) {
+  animation: eq-bounce 0.7s ease-in-out infinite alternate;
+}
+.music-eq.is-playing .eq-bar:nth-child(2) {
+  animation: eq-bounce 0.55s ease-in-out 0.15s infinite alternate;
+}
+.music-eq.is-playing .eq-bar:nth-child(3) {
+  animation: eq-bounce 0.8s ease-in-out 0.25s infinite alternate;
+}
+
+@keyframes eq-bounce {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 15px;
+  }
+}

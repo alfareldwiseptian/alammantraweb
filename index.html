@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alamantra — Jejak &amp; Kenangan Gunung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F5F2EC',
+            ink: '#111315',
+            slateblue: '#3D6883',
+            sand: '#C89B65',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="topo-bg text-ink antialiased">
+
+  <!-- ================= LOADING SCREEN (Splash) ================= -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="flex flex-col items-center px-6 text-center">
+      <div class="relative flex items-center justify-center">
+        <!-- Animated glowing ring -->
+        <div class="preloader-ring"></div>
+        <img
+          src="assets/logo-alamantra.jpg"
+          alt="Logo Alamantra Brotherhood"
+          class="preloader-logo relative z-10 h-28 w-28 rounded-full object-cover shadow-2xl ring-2 ring-amber-500/60 sm:h-32 sm:w-32"
+        />
+      </div>
+
+      <h2 class="mt-6 font-display text-2xl font-extrabold tracking-[0.18em] text-white sm:text-3xl">
+        ALAMANTRA
+      </h2>
+      <p class="mt-1 text-[11px] font-bold uppercase tracking-[0.38em] text-amber-400">
+        Brotherhood
+      </p>
+
+      <!-- Progress bar -->
+      <div class="mt-7 h-1 w-48 overflow-hidden rounded-full bg-white/15 sm:w-56">
+        <div id="preloaderBar" class="preloader-bar h-full rounded-full bg-gradient-to-r from-amber-500 via-orange-400 to-amber-300"></div>
+      </div>
+      <span id="preloaderText" class="mt-3 text-[11px] font-medium tracking-widest text-white/55">
+        Menyiapkan jejak kenangan...
+      </span>
+    </div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-40 border-b border-ink/10 bg-cream/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+      <!-- Brand Logo -->
+      <a href="#beranda" class="flex items-center gap-2.5 font-display text-base font-extrabold tracking-tight text-ink sm:text-lg">
+        <img src="assets/logo-alamantra.jpg" alt="Logo Alamantra Brotherhood" class="h-9 w-9 rounded-full object-cover ring-1 ring-ink/15 sm:h-10 sm:w-10" />
+        <div class="leading-none">
+          <span class="block">ALAMANTRA</span>
+          <span class="block text-[9px] font-bold tracking-[0.22em] text-amber-600">BROTHERHOOD</span>
+        </div>
+      </a>
+
+      <!-- Centered Links with vertical dividers matching reference -->
+      <nav class="hidden items-center gap-5 text-sm font-medium text-ink/75 md:flex">
+        <a href="#beranda" class="nav-link active text-ink">Beranda</a>
+        <span class="h-3.5 w-px bg-ink/20"></span>
+        <a href="#tentang" class="nav-link hover:text-ink">Tentang</a>
+        <span class="h-3.5 w-px bg-ink/20"></span>
+        <a href="#ekspedisi" class="nav-link hover:text-ink">Ekspedisi</a>
+        <span class="h-3.5 w-px bg-ink/20"></span>
+        <a href="#kenangan" class="nav-link hover:text-ink">Kenangan</a>
+        <span class="h-3.5 w-px bg-ink/20"></span>
+        <a href="#perjalanan" class="nav-link hover:text-ink">Perjalanan</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <div class="flex items-center gap-3">
+        <a href="#kenangan" class="hidden rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-slateblue sm:inline-flex sm:items-center sm:gap-2">
+          <span>Lihat Kenangan</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <!-- Mobile menu button -->
+        <button id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" class="menu-toggle inline-flex h-10 items-center gap-2 rounded-full border border-ink/15 bg-white/80 px-3.5 text-ink shadow-sm backdrop-blur-sm transition hover:border-ink/40 hover:bg-white md:hidden">
+          <span class="menu-icon flex flex-col justify-center gap-[5px]" aria-hidden="true">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+          </span>
+          <span id="menuBtnLabel" class="text-[11px] font-bold uppercase tracking-wider">Menu</span>
+        </button>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ================= MOBILE SIDE DRAWER ================= -->
+  <div id="mobileBackdrop" class="mobile-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm md:hidden" aria-hidden="true"></div>
+  <aside id="mobileMenu" class="mobile-drawer fixed left-0 top-0 z-50 flex h-full w-72 max-w-[82vw] flex-col justify-between border-r border-ink/10 bg-cream p-6 shadow-2xl md:hidden" aria-label="Menu navigasi">
+    <div>
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between border-b border-ink/10 pb-5">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/logo-alamantra.jpg" alt="Logo Alamantra" class="h-9 w-9 rounded-full object-cover ring-1 ring-ink/15" />
+          <div class="leading-none">
+            <span class="block font-display text-sm font-extrabold tracking-tight text-ink">ALAMANTRA</span>
+            <span class="block text-[9px] font-bold tracking-[0.2em] text-amber-600">BROTHERHOOD</span>
+          </div>
+        </div>
+        <button id="closeDrawerBtn" type="button" aria-label="Tutup menu" class="flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition hover:bg-ink hover:text-white">
+          ✕
+        </button>
+      </div>
+
+      <!-- Drawer Links -->
+      <nav class="mt-6 flex flex-col gap-1.5 text-sm font-semibold">
+        <a href="#beranda" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3 text-ink transition hover:bg-ink/5">
+          <span>Beranda</span>
+          <span class="text-xs text-ink/40">→</span>
+        </a>
+        <a href="#tentang" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3 text-ink/80 transition hover:bg-ink/5 hover:text-ink">
+          <span>Tentang</span>
+          <span class="text-xs text-ink/40">→</span>
+        </a>
+        <a href="#ekspedisi" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3 text-ink/80 transition hover:bg-ink/5 hover:text-ink">
+          <span>Ekspedisi</span>
+          <span class="text-xs text-ink/40">→</span>
+        </a>
+        <a href="#kenangan" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3 text-ink/80 transition hover:bg-ink/5 hover:text-ink">
+          <span>Kenangan</span>
+          <span class="text-xs text-ink/40">→</span>
+        </a>
+        <a href="#perjalanan" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3 text-ink/80 transition hover:bg-ink/5 hover:text-ink">
+          <span>Perjalanan</span>
+          <span class="text-xs text-ink/40">→</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="border-t border-ink/10 pt-5">
+      <a href="#kenangan" class="drawer-link flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-xs font-semibold text-white transition hover:bg-slateblue">
+        <span>Lihat Kenangan</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <p class="mt-3 text-center text-[10px] font-medium text-ink/45">
+        Sumbing &amp; Ciremai Archive
+      </p>
+    </div>
+  </aside>
+
+  <!-- ================= HERO SECTION (Editorial Reference Style) ================= -->
+  <section id="beranda" class="relative overflow-hidden border-b border-ink/10 pt-8 pb-10 sm:pt-12 sm:pb-14">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <!-- Main Hero Canvas -->
+        <div class="relative lg:col-span-11">
+          <!-- Eyebrow -->
+          <div class="mb-3 flex items-center gap-4">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.28em] text-ink/65">
+              Jejak Persahabatan &amp; Alam
+            </span>
+            <span class="h-px w-24 bg-ink/25 sm:w-40"></span>
+          </div>
+
+          <!-- Giant Masked Wordmark -->
+          <div class="relative z-10 mb-3 sm:mb-6">
+            <h1 class="hero-wordmark text-[clamp(2.35rem,11.6vw,10.5rem)]" aria-label="ALAMANTRA">
+              ALAMANTRA
+            </h1>
+          </div>
+
+          <!-- Lower Hero Grid: Left Copy + Right Scenic Mountain Blend -->
+          <div class="relative grid grid-cols-1 items-end gap-8 md:grid-cols-12">
+            <!-- Left Column Copy -->
+            <div class="relative z-20 md:col-span-5 md:pb-6">
+              <h2 class="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-ink sm:text-5xl">
+                Jejak di Atas<br />
+                <span class="text-slateblue">Awan.</span>
+              </h2>
+              <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink/70 sm:text-[15px]">
+                Sebuah ruang arsip kenangan tim <strong>Alamantra</strong>. Menyimpan setiap langkah, tawa di balik kabut, dan kisah puncak dari Gunung Sumbing hingga Ciremai.
+              </p>
+
+              <div class="mt-7 flex flex-wrap items-center gap-4">
+                <a href="#ekspedisi" class="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slateblue">
+                  <span>Jelajahi Gunung</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a id="tentangKamiBtn" href="#tentang" class="group inline-flex items-center gap-2.5 text-sm font-semibold text-ink/80 transition hover:text-ink">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 bg-white/70 transition group-hover:border-ink group-hover:bg-white">
+                    <svg class="ml-0.5 h-3.5 w-3.5 text-ink" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  <span>Tentang Kami</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Center-Right Scenic Image Blended -->
+            <div class="relative md:col-span-7 md:-mt-14 lg:-mt-20">
+              <div class="relative overflow-hidden rounded-2xl md:rounded-3xl">
+                <img
+                  src="assets/hero-alamantra.jpg"
+                  alt="Pendaki Alamantra memandang lautan awan dari punggungan gunung saat matahari terbit"
+                  class="hero-scene-mask h-[280px] w-full object-cover object-center sm:h-[340px] md:h-[390px]"
+                />
+                <!-- Subtle caption badge -->
+                <div class="absolute bottom-4 right-4 rounded-full border border-white/40 bg-ink/70 px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white backdrop-blur-sm">
+                  Sumbing &amp; Ciremai Archive
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Stats Bar (matching reference) -->
+          <div class="mt-10 flex flex-col justify-between gap-6 border-t border-ink/10 pt-6 sm:flex-row sm:items-center">
+            <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <!-- Stat 1 -->
+              <div class="flex items-center gap-3">
+                <svg class="h-5 w-5 text-ink/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 19l6-11 4 7 3-4 5 8H3z" />
+                </svg>
+                <div>
+                  <div class="font-display text-lg font-extrabold leading-none text-ink">2</div>
+                  <div class="mt-0.5 text-[11px] font-medium text-ink/55">Gunung Besar</div>
+                </div>
+              </div>
+              <span class="hidden h-7 w-px bg-ink/15 sm:inline-block"></span>
+              <!-- Stat 2 -->
+              <div class="flex items-center gap-3">
+                <svg class="h-5 w-5 text-ink/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1L12 3z" />
+                </svg>
+                <div>
+                  <div class="font-display text-lg font-extrabold leading-none text-ink">3.371m</div>
+                  <div class="mt-0.5 text-[11px] font-medium text-ink/55">Puncak Tertinggi</div>
+                </div>
+              </div>
+              <span class="hidden h-7 w-px bg-ink/15 sm:inline-block"></span>
+              <!-- Stat 3 -->
+              <div class="flex items-center gap-3">
+                <svg class="h-5 w-5 text-ink/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11c1.66 0 3-1.34 3-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                </svg>
+                <div>
+                  <div class="font-display text-lg font-extrabold leading-none text-ink">100%</div>
+                  <div class="mt-0.5 text-[11px] font-medium text-ink/55">Cerita &amp; Persahabatan</div>
+                </div>
+              </div>
+            </div>
+
+            <a href="#tentang" class="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/60 transition hover:text-ink">
+              <span class="h-px w-10 bg-ink/30"></span>
+              <span>Jelajahi Alamantra →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Vertical Editorial Rail (Desktop) -->
+        <aside class="hidden flex-col items-center justify-between border-l border-ink/10 pl-6 lg:col-span-1 lg:flex">
+          <!-- Compass -->
+          <div class="flex flex-col items-center text-center">
+            <svg class="h-7 w-7 text-ink/80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linejoin="round" d="M12 6l2 6-2 6-2-6 2-6z" />
+              <path d="M6 12h12" />
+            </svg>
+            <span class="mt-2 text-[9px] font-semibold uppercase leading-tight tracking-[0.18em] text-ink/60">
+              Alam<br />Tanpa<br />Batas
+            </span>
+          </div>
+
+          <!-- 3 Mini Highlights -->
+          <div class="my-auto flex flex-col items-center gap-7 py-6 text-center">
+            <div class="flex flex-col items-center">
+              <svg class="h-6 w-6 text-ink/75" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linejoin="round" d="M3 19L10 6l4 7 3-4 4 10H3z" />
+              </svg>
+              <span class="mt-1.5 text-[10px] font-semibold leading-tight text-ink/65">Sumbing<br />3.371m</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <svg class="h-6 w-6 text-ink/75" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 18c2.5-3 5-9 8-9s5.5 6 8 9M9 9l3-5 3 5" />
+              </svg>
+              <span class="mt-1.5 text-[10px] font-semibold leading-tight text-ink/65">Ciremai<br />3.078m</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <svg class="h-6 w-6 text-ink/75" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-4.35-9-8.5C1.2 9.2 3.1 5 6.8 5c2 0 3.6 1.1 5.2 2.8C13.6 6.1 15.2 5 17.2 5 20.9 5 22.8 9.2 21 12.5 18.5 16.65 12 21 12 21z" />
+              </svg>
+              <span class="mt-1.5 text-[10px] font-semibold leading-tight text-ink/65">Satu Tim<br />Satu Jiwa</span>
+            </div>
+          </div>
+
+          <div class="h-8 w-px bg-ink/15"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TENTANG ALAMANTRA ================= -->
+  <section id="tentang" class="py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+        <!-- Left Title -->
+        <div class="reveal lg:col-span-5">
+          <div class="mb-5 flex items-center gap-4">
+            <img src="assets/logo-alamantra.jpg" alt="Logo Alamantra Brotherhood" class="h-16 w-16 rounded-full object-cover shadow-md ring-2 ring-amber-500/40 sm:h-20 sm:w-20" />
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-slateblue">Tentang Tim</span>
+              <div class="mt-0.5 font-display text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Alamantra Brotherhood</div>
+            </div>
+          </div>
+          <h2 class="font-display text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
+            Apa itu<br />
+            <span class="text-slateblue">Alamantra?</span>
+          </h2>
+          <p class="mt-5 text-[15px] leading-relaxed text-ink/75">
+            <strong>Alamantra</strong> lahir dari gabungan dua kata sederhana: <em>Alam</em> dan <em>Mantra</em>. Bagi kami, alam bukan sekadar tempat untuk dikunjungi, melainkan ruang sunyi tempat setiap langkah menjadi doa, setiap pendakian menjadi cerita, dan setiap puncak menjadi pengingat untuk selalu rendah hati.
+          </p>
+          <p class="mt-4 text-[15px] leading-relaxed text-ink/75">
+            Tim ini dibangun oleh kawan-kawan yang sama-sama suka menapaki jalur terjal, menikmati kopi hangat di tengah angin dingin, dan selalu pulang dengan selamat membawa kenangan yang tak pernah habis untuk diceritakan kembali.
+          </p>
+        </div>
+
+        <!-- Right Pillars -->
+        <div class="reveal grid grid-cols-1 gap-5 sm:grid-cols-3 lg:col-span-7">
+          <div class="rounded-2xl border border-ink/10 bg-white/80 p-6 backdrop-blur-sm transition hover:-translate-y-1 hover:shadow-md">
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-slateblue/10 text-slateblue">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m8-4a4 4 0 11-8 0 4 4 0 018 0zm6 4a3 3 0 10-6 0" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink">Kebersamaan</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/65">
+              Berangkat bersama, menunggu yang lelah, dan pulang dengan jumlah yang utuh tanpa ada yang tertinggal.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-ink/10 bg-white/80 p-6 backdrop-blur-sm transition hover:-translate-y-1 hover:shadow-md">
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-sand/20 text-amber-800">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink">Keselamatan</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/65">
+              Puncak hanyalah bonus. Tujuan utama setiap ekspedisi Alamantra adalah kembali ke rumah dengan selamat.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-ink/10 bg-white/80 p-6 backdrop-blur-sm transition hover:-translate-y-1 hover:shadow-md">
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-ink/10 text-ink">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22c4.4-4 8-7.5 8-12a8 8 0 10-16 0c0 4.5 3.6 8 8 12z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink">Jaga Alam</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/65">
+              Jangan meninggalkan apa pun selain jejak kaki, dan jangan mengambil apa pun selain kenangan &amp; foto.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EKSPEDISI GUNUNG (SUMBING & CIREMAI) ================= -->
+  <section id="ekspedisi" class="border-t border-ink/10 bg-white/45 py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="reveal mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <div class="mb-3 flex items-center gap-3">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-slateblue">Arsip Ekspedisi</span>
+            <span class="h-px w-12 bg-slateblue/40"></span>
+          </div>
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
+            Dua Puncak <span class="text-slateblue">Bersejarah.</span>
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-ink/65">
+          Klik tombol cerita perjalanan pada masing-masing gunung untuk membaca catatan lengkap, tantangan jalur, dan momen tak terlupakan kami.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <!-- Card 1: Gunung Sumbing -->
+        <article class="reveal group flex flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition hover:shadow-xl">
+          <div class="relative overflow-hidden">
+            <img
+              src="assets/sumbing.jpg"
+              alt="Gunung Sumbing 3371 mdpl saat matahari terbit di atas lautan awan"
+              class="h-72 w-full object-cover transition duration-700 group-hover:scale-105 sm:h-80"
+            />
+            <div class="absolute left-5 top-5 flex items-center gap-2">
+              <span class="rounded-full bg-ink/80 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                3.371 mdpl
+              </span>
+              <span class="rounded-full bg-white/85 px-3.5 py-1 text-xs font-semibold text-ink backdrop-blur-sm">
+                Jawa Tengah
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-1 flex-col p-7 sm:p-8">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-2xl font-extrabold text-ink sm:text-3xl">Gunung Sumbing</h3>
+              <span class="text-xs font-semibold uppercase tracking-widest text-slateblue">Puncak Sejati</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink/70 sm:text-[15px]">
+              Gunung tertinggi kedua di Jawa Tengah dengan tanjakan yang menguras tenaga dan pemandangan samudra awan yang seolah tak berujung. Di sinilah langkah kami benar-benar diuji, lalu dibayar lunas oleh fajar keemasan.
+            </p>
+
+            <div class="mt-6 grid grid-cols-3 gap-3 border-y border-ink/10 py-4 text-center">
+              <div>
+                <div class="text-xs text-ink/50">Lokasi</div>
+                <div class="mt-0.5 text-sm font-bold text-ink">Wonosobo</div>
+              </div>
+              <div class="border-x border-ink/10">
+                <div class="text-xs text-ink/50">Ketinggian</div>
+                <div class="mt-0.5 text-sm font-bold text-ink">3.371 m</div>
+              </div>
+              <div>
+                <div class="text-xs text-ink/50">Status</div>
+                <div class="mt-0.5 text-sm font-bold text-slateblue">Terlewati ✓</div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between">
+              <span class="text-xs font-medium text-ink/55">Ekspedisi I — Alamantra</span>
+              <button
+                type="button"
+                data-story="sumbing"
+                class="open-story-btn inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-slateblue"
+              >
+                <span>Baca Kisah</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Gunung Ciremai -->
+        <article class="reveal group flex flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition hover:shadow-xl">
+          <div class="relative overflow-hidden">
+            <img
+              src="assets/ciremai.jpg"
+              alt="Gunung Ciremai 3078 mdpl dengan kawah dan kabut pagi"
+              class="h-72 w-full object-cover transition duration-700 group-hover:scale-105 sm:h-80"
+            />
+            <div class="absolute left-5 top-5 flex items-center gap-2">
+              <span class="rounded-full bg-ink/80 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                3.078 mdpl
+              </span>
+              <span class="rounded-full bg-white/85 px-3.5 py-1 text-xs font-semibold text-ink backdrop-blur-sm">
+                Jawa Barat
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-1 flex-col p-7 sm:p-8">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-2xl font-extrabold text-ink sm:text-3xl">Gunung Ciremai</h3>
+              <span class="text-xs font-semibold uppercase tracking-widest text-slateblue">Atap Jawa Barat</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink/70 sm:text-[15px]">
+              Atap tertinggi di Jawa Barat yang menyuguhkan hutan lebat, jalur berbatu menjelang puncak, dan bibir kawah megah yang memukau. Ciremai mengajarkan kami arti sabar dan saling menguatkan di setiap tanjakan panjang.
+            </p>
+
+            <div class="mt-6 grid grid-cols-3 gap-3 border-y border-ink/10 py-4 text-center">
+              <div>
+                <div class="text-xs text-ink/50">Lokasi</div>
+                <div class="mt-0.5 text-sm font-bold text-ink">Kuningan</div>
+              </div>
+              <div class="border-x border-ink/10">
+                <div class="text-xs text-ink/50">Ketinggian</div>
+                <div class="mt-0.5 text-sm font-bold text-ink">3.078 m</div>
+              </div>
+              <div>
+                <div class="text-xs text-ink/50">Status</div>
+                <div class="mt-0.5 text-sm font-bold text-slateblue">Terlewati ✓</div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between">
+              <span class="text-xs font-medium text-ink/55">Ekspedisi II — Alamantra</span>
+              <button
+                type="button"
+                data-story="ciremai"
+                class="open-story-btn inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-slateblue"
+              >
+                <span>Baca Kisah</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALERI & KENANGAN (Filterable) ================= -->
+  <section id="kenangan" class="border-t border-ink/10 py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="reveal mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <div class="mb-3 flex items-center gap-3">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-slateblue">Galeri Momen</span>
+            <span class="h-px w-12 bg-slateblue/40"></span>
+          </div>
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
+            Potongan <span class="text-slateblue">Kenangan.</span>
+          </h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn active rounded-full border border-ink/15 bg-white px-4 py-2 text-xs font-semibold text-ink">
+            Semua Momen
+          </button>
+          <button type="button" data-filter="sumbing" class="filter-btn rounded-full border border-ink/15 bg-white px-4 py-2 text-xs font-semibold text-ink hover:border-ink">
+            Sumbing
+          </button>
+          <button type="button" data-filter="ciremai" class="filter-btn rounded-full border border-ink/15 bg-white px-4 py-2 text-xs font-semibold text-ink hover:border-ink">
+            Ciremai
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="galleryGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Real Team Photo: Sumbing -->
+        <button type="button" data-category="sumbing" data-title="Tim Alamantra — Agenda Luar Provinsi (Sumbing)" data-caption="Kalau agendanya luar provinsi, partnernya harus pemain inti. Momen kompak tim Alamantra Brotherhood di jalur Gunung Sumbing." data-img="assets/tim-sumbing.jpg" class="gallery-item reveal group overflow-hidden rounded-2xl border border-ink/10 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <div class="relative overflow-hidden aspect-[4/5] sm:aspect-[3/4]">
+            <img src="assets/tim-sumbing.jpg" alt="Foto tim Alamantra di Gunung Sumbing" class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105" />
+            <span class="absolute left-3 top-3 rounded-full bg-amber-600/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">Sumbing • Tim</span>
+          </div>
+          <div class="p-4 sm:p-5">
+            <h3 class="font-display text-base font-bold text-ink">Pemain Inti di Sumbing</h3>
+            <p class="mt-1 text-xs leading-relaxed text-ink/65">Foto asli tim Alamantra Brotherhood saat ekspedisi luar provinsi.</p>
+          </div>
+        </button>
+
+        <!-- Real Team Photo: Ciremai -->
+        <button type="button" data-category="ciremai" data-title="Tim Alamantra — Atap Jawa Barat (Ciremai 3.078 MDPL)" data-caption="Berdiri penuh bangga di papan puncak Atap Jawa Barat, Gunung Ciremai 3.078 mdpl bersama saudara-saudara Alamantra." data-img="assets/tim-ciremai.jpg" class="gallery-item reveal group overflow-hidden rounded-2xl border border-ink/10 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <div class="relative overflow-hidden aspect-[4/5] sm:aspect-[3/4]">
+            <img src="assets/tim-ciremai.jpg" alt="Foto tim Alamantra di Atap Jawa Barat Gunung Ciremai 3078 mdpl" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
+            <span class="absolute left-3 top-3 rounded-full bg-slateblue/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">Ciremai • Tim</span>
+          </div>
+          <div class="p-4 sm:p-5">
+            <h3 class="font-display text-base font-bold text-ink">Atap Jawa Barat 3.078 mdpl</h3>
+            <p class="mt-1 text-xs leading-relaxed text-ink/65">Perayaan puncak Gunung Ciremai bareng tim lengkap Alamantra.</p>
+          </div>
+        </button>
+
+        <!-- Atmospheric Sumbing Sunrise -->
+        <button type="button" data-category="sumbing" data-title="Fajar di Punggungan Sumbing" data-caption="Menatap lautan awan perlahan berubah keemasan setelah summit attack yang panjang dan dingin." data-img="assets/sumbing.jpg" class="gallery-item reveal group overflow-hidden rounded-2xl border border-ink/10 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <div class="relative overflow-hidden aspect-[4/5] sm:aspect-[3/4]">
+            <img src="assets/sumbing.jpg" alt="Fajar di Gunung Sumbing" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            <span class="absolute left-3 top-3 rounded-full bg-ink/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">Sumbing</span>
+          </div>
+          <div class="p-4 sm:p-5">
+            <h3 class="font-display text-base font-bold text-ink">Fajar di Punggungan Sumbing</h3>
+            <p class="mt-1 text-xs leading-relaxed text-ink/65">Lautan awan keemasan yang membayar tuntas semua lelah di tanjakan.</p>
+          </div>
+        </button>
+
+        <!-- Atmospheric Ciremai Crater -->
+        <button type="button" data-category="ciremai" data-title="Kabut Pagi Bibir Kawah Ciremai" data-caption="Berdiri di tepi kawah Atap Jawa Barat sambil mendengarkan angin pagi yang tenang." data-img="assets/ciremai.jpg" class="gallery-item reveal group overflow-hidden rounded-2xl border border-ink/10 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <div class="relative overflow-hidden aspect-[4/5] sm:aspect-[3/4]">
+            <img src="assets/ciremai.jpg" alt="Kawah Gunung Ciremai" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            <span class="absolute left-3 top-3 rounded-full bg-slateblue/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">Ciremai</span>
+          </div>
+          <div class="p-4 sm:p-5">
+            <h3 class="font-display text-base font-bold text-ink">Kabut Pagi Kawah Ciremai</h3>
+            <p class="mt-1 text-xs leading-relaxed text-ink/65">Pemandangan megah kawah Ciremai di balik kabut tipis saat mentari naik.</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE PERJALANAN ================= -->
+  <section id="perjalanan" class="border-t border-ink/10 bg-white/45 py-20 sm:py-24">
+    <div class="mx-auto max-w-5xl px-5 sm:px-8">
+      <div class="reveal mb-12 text-center">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-slateblue">Kronologi</span>
+        <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          Garis Waktu <span class="text-slateblue">Alamantra.</span>
+        </h2>
+      </div>
+
+      <div class="reveal relative space-y-6 border-l border-ink/20 pl-7 sm:ml-4">
+        <!-- Step 1 -->
+        <div class="relative">
+          <span class="absolute -left-[34px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-cream bg-ink"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-slateblue">Awal Mula</span>
+          <h3 class="mt-1 font-display text-xl font-bold text-ink">Lahirnya Nama Alamantra</h3>
+          <p class="mt-1 text-sm leading-relaxed text-ink/70">
+            Dari obrolan santai dan kecintaan yang sama pada alam bebas, tim Alamantra terbentuk sebagai rumah bagi petualangan dan persahabatan.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative pt-2">
+          <span class="absolute -left-[34px] top-3.5 h-3.5 w-3.5 rounded-full border-2 border-cream bg-slateblue"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-slateblue">Ekspedisi I • 3.371 mdpl</span>
+          <h3 class="mt-1 font-display text-xl font-bold text-ink">Menaklukkan Tanjakan Gunung Sumbing</h3>
+          <p class="mt-1 text-sm leading-relaxed text-ink/70">
+            Ujian fisik dan mental di salah satu gunung tertinggi di Jawa Tengah, ditutup dengan matahari terbit yang tidak akan pernah terlupakan.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative pt-2">
+          <span class="absolute -left-[34px] top-3.5 h-3.5 w-3.5 rounded-full border-2 border-cream bg-sand"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-slateblue">Ekspedisi II • 3.078 mdpl</span>
+          <h3 class="mt-1 font-display text-xl font-bold text-ink">Berdiri di Atap Jawa Barat, Gunung Ciremai</h3>
+          <p class="mt-1 text-sm leading-relaxed text-ink/70">
+            Menyusuri hutan rimbun hingga batuan terjal puncak, lalu berbagi tawa dan kehangatan di dekat kawah Ciremai.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative pt-2">
+          <span class="absolute -left-[34px] top-3.5 h-3.5 w-3.5 rounded-full border-2 border-cream bg-ink/40"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-ink/50">Berikutnya</span>
+          <h3 class="mt-1 font-display text-xl font-bold text-ink/70">Puncak Selanjutnya Menanti...</h3>
+          <p class="mt-1 text-sm leading-relaxed text-ink/60">
+            Rencana perjalanan baru sedang disusun. Sepatu sudah siap, cerita baru menunggu untuk ditulis.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-ink py-14 text-cream">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:flex-row sm:items-center sm:px-8">
+      <div>
+        <div class="flex items-center gap-3 font-display text-lg font-extrabold tracking-tight text-white">
+          <img src="assets/logo-alamantra.jpg" alt="Logo Alamantra Brotherhood" class="h-10 w-10 rounded-full object-cover ring-1 ring-white/25" />
+          <div class="leading-none">
+            <span class="block">ALAMANTRA</span>
+            <span class="block text-[9px] font-bold tracking-[0.22em] text-amber-400">BROTHERHOOD</span>
+          </div>
+        </div>
+        <p class="mt-2 max-w-sm text-xs leading-relaxed text-cream/60">
+          Arsip digital kenangan pendakian Gunung Sumbing (3.371 mdpl) &amp; Gunung Ciremai (3.078 mdpl). Dibuat untuk mengenang setiap langkah yang pernah kami tempuh bersama.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-cream/70">
+        <a href="#beranda" class="hover:text-white">Beranda</a>
+        <a href="#tentang" class="hover:text-white">Tentang</a>
+        <a href="#ekspedisi" class="hover:text-white">Ekspedisi</a>
+        <a href="#kenangan" class="hover:text-white">Kenangan</a>
+      </div>
+    </div>
+    <div class="mx-auto mt-10 max-w-7xl border-t border-white/10 px-5 pt-6 text-[11px] text-cream/45 sm:px-8">
+      © 2026 Tim Alamantra. Salam Lestari.
+    </div>
+  </footer>
+
+  <!-- ================= STORY MODAL ================= -->
+  <div id="storyModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
+    <div class="modal-content relative w-full max-w-2xl overflow-hidden rounded-3xl bg-cream shadow-2xl">
+      <button id="closeStoryModal" type="button" aria-label="Tutup cerita" class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow hover:bg-white">
+        ✕
+      </button>
+      <img id="storyImg" src="" alt="" class="h-60 w-full object-cover sm:h-72" />
+      <div class="p-6 sm:p-8">
+        <span id="storyBadge" class="inline-block rounded-full bg-slateblue/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slateblue"></span>
+        <h3 id="storyTitle" class="mt-3 font-display text-2xl font-extrabold text-ink sm:text-3xl"></h3>
+        <p id="storyBody" class="mt-3 text-sm leading-relaxed text-ink/75 sm:text-[15px]"></p>
+        <div class="mt-6 rounded-2xl border border-ink/10 bg-white/75 p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-ink/50">Highlight Perjalanan</div>
+          <ul id="storyHighlights" class="mt-2 space-y-1.5 text-sm text-ink/80"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div id="lightboxModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-ink/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="modal-content relative w-full max-w-3xl overflow-hidden rounded-2xl bg-ink text-white shadow-2xl">
+      <button id="closeLightbox" type="button" aria-label="Tutup foto" class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25">
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="" class="max-h-[70vh] w-full object-cover" />
+      <div class="p-5 sm:p-6">
+        <h4 id="lightboxTitle" class="font-display text-lg font-bold"></h4>
+        <p id="lightboxCaption" class="mt-1 text-sm text-white/70"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FLOATING MUSIC PLAYER ================= -->
+  <audio id="bgMusic" src="assets/about-you.mp3" loop preload="metadata"></audio>
+  <button
+    id="musicToggle"
+    type="button"
+    aria-label="Putar atau jeda lagu About You"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full border border-white/15 bg-ink/90 px-4 py-2.5 text-left text-white shadow-xl backdrop-blur-md transition hover:scale-[1.03] hover:bg-ink"
+  >
+    <span id="musicEq" class="music-eq flex h-4 items-end gap-[3px]" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </span>
+    <span class="leading-tight">
+      <span class="block text-[11px] font-bold tracking-wide">About You</span>
+      <span id="musicStatus" class="block text-[9px] font-medium text-amber-400">Ketuk untuk putar</span>
+    </span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
